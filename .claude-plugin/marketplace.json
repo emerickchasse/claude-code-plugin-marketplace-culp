@@ -1,0 +1,50 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "culp",
+  "description": "Claude Code plugins that reduce what a session costs, published by CULP.",
+  "owner": {
+    "name": "Emerick Chasse",
+    "email": "hello@claudeusagelimits.com",
+    "url": "https://claudeusagelimits.com"
+  },
+  "plugins": [
+    {
+      "name": "claude-usage-limits",
+      "displayName": "Claude Usage Limits",
+      "description": "Reduce Claude Code token usage without reducing output quality. Compact-code decoding, a patch tool that names a region instead of quoting it, delegated Glob/Grep search, MCP relocation and a CLAUDE.md splitter.",
+      "version": "0.9.5",
+      "author": {
+        "name": "Emerick Chasse",
+        "url": "https://claudeusagelimits.com"
+      },
+      "homepage": "https://claudeusagelimits.com",
+      "license": "LicenseRef-Proprietary",
+      "category": "productivity",
+      "keywords": [
+        "claude-code",
+        "usage-limits",
+        "token-efficiency",
+        "context-management",
+        "cost-optimization"
+      ],
+      "tags": [
+        "tokens",
+        "context",
+        "hooks",
+        "mcp",
+        "search"
+      ],
+      "source": {
+        "source": "archive",
+        "url": "https://s3.claudeusagelimits.com/culp-releases/plugin-v0.9.5/claude-usage-limits-0.9.5.zip",
+        "sha256": "339f619e156b9e5666a093c64cdb741f0a0d2a769d1354ac605957a63a337d2f"
+      },
+      "relevance": {
+        "topic": "Claude Code usage limits",
+        "signals": {
+          "cli": ["culp"]
+        }
+      }
+    }
+  ]
+}
