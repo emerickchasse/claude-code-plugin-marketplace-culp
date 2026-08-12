@@ -26,6 +26,6 @@ governed by the terms accepted with an account:
 
 This material is provided "as is", without warranty of any kind, express or
 implied. Installing a plugin from any marketplace, this one included, runs code
-on your machine — see the plugin's documentation for what it does, and its
+on your machine. See the plugin's documentation for what it does, and its
 [privacy page](https://claudeusagelimits.com/docs/account/privacy-and-data/) for
 what it sends.

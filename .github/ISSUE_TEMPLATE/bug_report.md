@@ -30,5 +30,5 @@ secret: not the device key, not the token. -->
 ## Anything else
 
 <!-- Please do not paste a private file. The path and the receipt id are usually
-enough. Never post a security report here — mail support@claudeusagelimits.com
+enough. Never post a security report here. Mail support@claudeusagelimits.com
 instead. -->

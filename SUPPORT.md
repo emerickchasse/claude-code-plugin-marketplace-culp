@@ -2,7 +2,7 @@
 
 ## In public: this repository's issues
 
-[Open an issue](../../issues) for anything about how a plugin behaves — a bug, a
+[Open an issue](../../issues) for anything about how a plugin behaves: a bug, a
 refusal you did not expect, a feature request, a documentation error. That is
 what the tracker is for, and a bug reported there is visible to the next person
 who hits it.
@@ -42,4 +42,4 @@ billing questions are answered first because they cost you money.
 
 If a write ever leaves compact syntax on disk without a warning, that
 contradicts a guarantee this product makes. Mail support with the receipt id
-rather than filing an issue — that one we want within minutes.
+rather than filing an issue. That one we want within minutes.

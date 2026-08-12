@@ -9,7 +9,7 @@ A public Claude Code plugin marketplace: a catalog plus its documentation. It is
 and one JSON manifest.
 
 ```
-.claude-plugin/marketplace.json   the catalog — the only file Claude Code reads
+.claude-plugin/marketplace.json   the catalog, the only file Claude Code reads
 docs/                             generated documentation (do not edit here)
 README.md  CLAUDE.md  LICENSE.md  SUPPORT.md  CONTRIBUTING.md
 ```
@@ -25,7 +25,7 @@ Two rules follow, and both are load-bearing:
 
 The source repository for `claude-usage-limits` is private. Nothing about its
 internals belongs here: not a path, not a module name, not an internal endpoint.
-What may be said here is what a user can already see — commands they run, files
+What may be said here is what a user can already see: commands they run, files
 under `~/.culp` they own, and behaviour they can observe.
 
 ## The catalog
@@ -34,7 +34,7 @@ under `~/.culp` they own, and behaviour they can observe.
 
 - `name` is `culp`. It is **not** `claude-usage-limits`, and that is not a style
   choice: `culp setup` registers a marketplace of its own named
-  `claude-usage-limits`, and Claude Code keeps one marketplace per name — adding
+  `claude-usage-limits`, and Claude Code keeps one marketplace per name, so adding
   a second under the same name silently replaces the first. Two distinct names
   let both channels exist. (See the README on why a user should still pick one.)
 - `plugins[].name` is an **immutable slug**. Users have the plugin installed
@@ -62,7 +62,7 @@ this file reaches nobody who installed from here.
 2. **Read the two values that changed**, from the source repository's registry
    (`api/cli_release/registry/versions.json`, newest release first):
    `plugin_version`, `plugin_zip_url`, `plugin_zip_sha256`.
-3. **Edit the entry** in `.claude-plugin/marketplace.json` — `version`,
+3. **Edit the entry** in `.claude-plugin/marketplace.json`: `version`,
    `source.url` and `source.sha256`. All three move together. Changing the URL
    without the digest is an install that fails an integrity check; changing the
    digest without `version` is an update most users never receive, because
@@ -93,14 +93,14 @@ done by halves.
 Append an entry to `plugins`. Nothing else changes: the marketplace name stays
 `culp`, the docs tree gains a section, the README gains a row. Keep every entry's
 `source` remote for the reasons above, and give the new plugin its own version
-line — versions are per plugin, never per marketplace.
+line, because versions are per plugin and never per marketplace.
 
 ## Documentation is generated
 
 `docs/` is produced by `scripts/sync_marketplace_docs.py` in the source
 repository from the same `.mdx` files that render
 [claudeusagelimits.com/docs/](https://claudeusagelimits.com/docs/). **Do not edit
-anything under `docs/` here** — the next sync overwrites it, and in the meantime
+anything under `docs/` here.** The next sync overwrites it, and in the meantime
 the site and this copy disagree, which is worse than having no copy. Fix the
 `.mdx` source instead, then re-sync.
 

@@ -35,6 +35,11 @@ that cannot be reproduced anywhere else.
 
 3. `culp doctor` checks all of it and names anything that is wrong.
 
+There is a second way in, for people who meet CULP through Claude Code rather
+than through this site: a [public marketplace](https://claudeusagelimits.com/docs/reference/marketplace/).
+It installs the same plugin, and it still needs the CLI above. Use one channel
+or the other, never both.
+
 ## What lands on your machine
 
 Everything CULP stores is under `~/.culp`:

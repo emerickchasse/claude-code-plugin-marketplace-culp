@@ -3,7 +3,7 @@
 A public [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces).
 It is a catalog: this repository holds the entry that tells Claude Code where a
 plugin lives, and the documentation for it. It holds no plugin code and no
-release artifacts — those are downloaded from
+release artifacts. Everything Claude Code actually installs is downloaded from
 `s3.claudeusagelimits.com`, pinned by sha256 in the entry.
 
 ```
@@ -26,7 +26,7 @@ repeating source it was already shown. The plugin works on that, in five places:
 | Feature | The idea | Detail |
 | --- | --- | --- |
 | Compact decoding | Claude writes an Emmet-like shorthand; real source is restored before the file is written, so the shorthand is never what lands on disk. 28 languages. | [docs](docs/features/compact-decoding.md) |
-| The `patch` tool | Edit a region by naming it — `42:58`, or a regex — instead of quoting the old text back verbatim. | [docs](docs/features/patch-tool.md) |
+| The `patch` tool | Edit a region by naming it (`42:58`, or a regex) instead of quoting the old text back verbatim. | [docs](docs/features/patch-tool.md) |
 | Delegated search | `Glob` and `Grep` are answered by a separate Haiku session that returns ranked matches, so the raw hit list never enters the main context. | [docs](docs/features/search.md) |
 | MCP relocation | Rarely-used MCP servers move out of the loaded tool list into a CLI, and their tools are still named so Claude can plan around them. | [docs](docs/features/mcp-relocation.md) |
 | `CLAUDE.md` splitting | A memory file past 2,000 characters becomes a compact root plus documents loaded on demand. | [docs](docs/features/claude-md-splitter.md) |
@@ -69,7 +69,7 @@ leaves two copies of the plugin enabled, which means every hook runs twice.
 
 ## Documentation
 
-The full documentation is in [`docs/`](docs/README.md) — it is generated from
+The full documentation is in [`docs/`](docs/README.md). It is generated from
 [claudeusagelimits.com/docs/](https://claudeusagelimits.com/docs/) and kept in
 step with each release, so a page here is never a stale retelling of the site.
 
@@ -79,15 +79,15 @@ messages the plugin can put in front of you.
 
 ## Reporting a problem
 
-**[Open an issue](../../issues)** — this repository's issue tracker is the public
+**[Open an issue](../../issues).** This repository's issue tracker is the public
 channel for bug reports and feature requests, and the fastest way to get a fix
 in front of the person who writes them.
 
 Include the output of `culp doctor`, your `claude --version`, and your OS.
 `culp doctor` prints no secret: not the device key, not the token.
 
-Anything that does not belong in public — an account, a payment, a receipt id, a
-security report — goes to the addresses in [Support](docs/account/support.md)
+Anything that does not belong in public (an account, a payment, a receipt id, a
+security report) goes to the addresses in [Support](docs/account/support.md)
 instead.
 
 ## Versioning and integrity
@@ -98,7 +98,7 @@ download fails loudly rather than executing.
 
 The digest is not written here by hand: it is recorded when the artifact is
 published, and re-checked against an anonymous download on every release. A
-plugin version is immutable — a fix ships as a new version and a new URL, never
+plugin version is immutable: a fix ships as a new version and a new URL, never
 as new bytes behind the old one.
 
 Updating the catalog for a new release is a documented procedure, not folklore:
