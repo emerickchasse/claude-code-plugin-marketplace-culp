@@ -45,6 +45,37 @@
           "cli": ["culp"]
         }
       }
+    },
+    {
+      "name": "claude-usage-limits-optimizer",
+      "displayName": "Usage Limits Optimizer (free)",
+      "description": "Six skills that make a Claude Code session fit inside your usage limits: put the 5-hour and weekly windows in your status line, count what loads on every turn, delegate verbose work to subagents, slim down CLAUDE.md, sharpen vague requests, and write repetitive files as compact notation. Free and MIT; the code is in this repository.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Emerick Chasse",
+        "url": "https://claudeusagelimits.com"
+      },
+      "homepage": "https://claudeusagelimits.com/claude-usage-limits-skill/",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "claude-code",
+        "usage-limits",
+        "rate-limits",
+        "token-usage",
+        "context-management",
+        "cost-optimization",
+        "subagents",
+        "statusline"
+      ],
+      "tags": [
+        "tokens",
+        "context",
+        "limits",
+        "statusline",
+        "subagents"
+      ],
+      "source": "./claude-usage-limits-optimizer"
     }
   ]
 }

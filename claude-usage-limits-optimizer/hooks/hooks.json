@@ -1,0 +1,17 @@
+{
+  "description": "Notes once per session, and only when the session's first request names no file, symbol or error, that sharpening it first is usually cheaper than scanning. Never rewrites the prompt.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/first_prompt.py"],
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
