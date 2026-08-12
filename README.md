@@ -52,8 +52,10 @@ repeating source it was already shown. The plugin works on that, in five places:
 
    Then `culp login` on each machine. Full walkthrough: [Install](docs/start/install.md).
 
-4. **A subscription.** Compact decoding is a server-side service and is gated;
-   the rest of the plugin is not. See [Plans and billing](docs/account/plans.md).
+4. **A subscription.** There is no free tier and nothing is metered: one price,
+   every feature, three devices. See
+   [Plans and billing](docs/account/plans.md), which also covers the refund
+   window that stands in for a trial.
 
 ## Two ways in, and you only want one
 
