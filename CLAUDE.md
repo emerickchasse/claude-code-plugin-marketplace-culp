@@ -4,29 +4,31 @@ Guidance for Claude Code, and for anyone else, working in this repository.
 
 ## What this repository is
 
-A public Claude Code plugin marketplace: a catalog plus its documentation. It is
-**not** where any plugin is developed. Everything here is Markdown, MDX, folders,
-and one JSON manifest.
+A public Claude Code plugin marketplace: a catalog, the plugins that are
+distributed from here directly, and their documentation.
 
 ```
 .claude-plugin/marketplace.json   the catalog, the only file Claude Code reads
+<plugin-name>/                    a plugin distributed from this repository
 docs/                             generated documentation (do not edit here)
 README.md  CLAUDE.md  LICENSE.md  SUPPORT.md  CONTRIBUTING.md
 ```
 
-Two rules follow, and both are load-bearing:
+An entry's `source` says where its plugin comes from, and the two kinds coexist:
 
-- **No plugin code, ever.** Not a hook, not a skill, not a vendored copy "just to
-  test something". A plugin listed here is fetched from its own published
-  artifact. A `source` that is a relative path would make this repository the
-  distribution channel, and it is deliberately not one.
-- **No release artifacts.** No zips, no tarballs, no binaries. GitHub is not a
-  file server for this project.
+- **A relative path** (`"./claude-usage-limits-skill"`) for a plugin whose code
+  lives in this repository. Free and open plugins go here: the code is the point,
+  a reader can audit it, and there is no artifact to build or digest to keep in
+  step.
+- **An `archive`** for a plugin built from a source that is not public. That is
+  how `claude-usage-limits` is served: its repository is private, and its zip
+  comes from `s3.claudeusagelimits.com` pinned by sha256.
 
-The source repository for `claude-usage-limits` is private. Nothing about its
-internals belongs here: not a path, not a module name, not an internal endpoint.
-What may be said here is what a user can already see: commands they run, files
-under `~/.culp` they own, and behaviour they can observe.
+Nothing about the private repository's internals belongs here: not a path, not a
+module name, not an internal endpoint. What may be said here is what a user can
+already see: commands they run, files under `~/.culp` they own, and behaviour
+they can observe. That constraint is about **that** repository, not about
+whether this one may hold code.
 
 ## The catalog
 
@@ -91,9 +93,13 @@ done by halves.
 ## Adding a second plugin
 
 Append an entry to `plugins`. Nothing else changes: the marketplace name stays
-`culp`, the docs tree gains a section, the README gains a row. Keep every entry's
-`source` remote for the reasons above, and give the new plugin its own version
+`culp`, the docs tree gains a section, the README gains a row. Pick the `source`
+by where the code lives (see above), and give the new plugin its own version
 line, because versions are per plugin and never per marketplace.
+
+The steps above about reading `plugin_zip_url` and `sha256` out of a release
+registry apply only to `archive` entries. A relative-path plugin has no artifact
+and no digest: bump its `version` in the entry, commit, push.
 
 ## Documentation is generated
 

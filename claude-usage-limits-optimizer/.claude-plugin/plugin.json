@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "claude-usage-limits-optimizer",
+  "displayName": "Usage Limits Optimizer (free)",
+  "version": "1.0.0",
+  "description": "Six skills that make a Claude Code session fit inside your usage limits: see what you have spent, count what loads every session, delegate the verbose work, and write less of what you already paid to read.",
+  "author": {
+    "name": "Emerick Chasse",
+    "url": "https://claudeusagelimits.com"
+  },
+  "homepage": "https://claudeusagelimits.com/claude-usage-limits-skill/",
+  "repository": "https://github.com/emerickchasse/claude-code-plugin-marketplace-culp",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "usage-limits",
+    "rate-limits",
+    "token-usage",
+    "context-management",
+    "cost-optimization",
+    "subagents",
+    "statusline"
+  ]
+}

@@ -15,9 +15,18 @@ may not present a modified catalog as this one.
 
 ## The plugins
 
-Nothing in this repository grants a license to any plugin it lists. Each plugin
-is proprietary software distributed from its own artifact, and its use is
-governed by the terms accepted with an account:
+The plugins listed here are licensed separately from this repository, and not
+all the same way.
+
+**`claude-usage-limits-optimizer`** is free and open. Its code lives in
+[`claude-usage-limits-optimizer/`](claude-usage-limits-optimizer/) and is
+released under the MIT License, stated in full in
+[`claude-usage-limits-optimizer/LICENSE`](claude-usage-limits-optimizer/LICENSE).
+Use it, fork it, ship it in your own marketplace.
+
+**`claude-usage-limits`** is proprietary. Nothing here grants a license to it: it
+is distributed from its own artifact and its use is governed by the terms
+accepted with an account:
 
 - [Terms of service](https://claudeusagelimits.com/terms/)
 - [Privacy policy](https://claudeusagelimits.com/privacy/)

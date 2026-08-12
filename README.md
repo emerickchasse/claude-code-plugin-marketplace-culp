@@ -1,23 +1,50 @@
 # CULP plugin marketplace for Claude Code
 
 A public [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces).
-It is a catalog: this repository holds the entry that tells Claude Code where a
-plugin lives, and the documentation for it. It holds no plugin code and no
-release artifacts. Everything Claude Code actually installs is downloaded from
-`s3.claudeusagelimits.com`, pinned by sha256 in the entry.
+It is a catalog plus the plugins that are free and open, whose code you can read
+right here. The paid plugin is not one of them: its repository is private and
+Claude Code downloads it from `s3.claudeusagelimits.com`, pinned by sha256 in the
+entry.
 
 ```
 /plugin marketplace add emerickchasse/claude-code-plugin-marketplace-culp
-/plugin install claude-usage-limits@culp
+/plugin install claude-usage-limits-optimizer@culp    # free, MIT, code in this repo
+/plugin install claude-usage-limits@culp              # paid, subscription
 ```
 
 ## Plugins
 
-| Plugin | What it does |
-| --- | --- |
-| [`claude-usage-limits`](docs/README.md) | Reduces what a Claude Code session costs in tokens, without changing the model you selected or the output you get. |
+| Plugin | Price | What it does |
+| --- | --- | --- |
+| [`claude-usage-limits-optimizer`](claude-usage-limits-optimizer/README.md) | free | Six skills that make a session fit inside your usage limits: the 5-hour and weekly windows in your status line, token counting, subagent guidance, a `CLAUDE.md` template, prompt sharpening, compact code. |
+| [`claude-usage-limits`](docs/README.md) | subscription | Reduces what a Claude Code session costs in tokens, automatically, without changing the model you selected or the output you get. |
 
-### claude-usage-limits
+You can install both. They overlap in subject and not in mechanism: the free one
+is skills you invoke, the paid one is hooks and tools that run on their own.
+
+### claude-usage-limits-optimizer (free)
+
+The one people install it for: Claude Code hands the status line your live
+rate-limit windows, and almost nobody knows they are there.
+
+```
+Opus  ▓▓░░░░░░░░  28%   5h 24% (2h10m)   wk 41% (3d11h)   $0.55
+```
+
+| Skill | What it does |
+| --- | --- |
+| `/stretch-usage-limits` | Works out which cause is actually yours, then routes to the fix |
+| `/show-usage-limits` | The 5-hour and weekly windows in your status line |
+| `/count-tokens` | What your `CLAUDE.md` costs on every turn of every session |
+| `/optimize-claude-md` | Rules stay, reference material becomes on-demand skills |
+| `/delegate-to-subagents` | When delegation saves tokens, when it costs more |
+| `/optimize-prompt` | "Improve this codebase" into a brief that names a target |
+| `/write-compact-code` | Repetitive Python and JavaScript from compact notation |
+
+Full detail: [`claude-usage-limits-optimizer/README.md`](claude-usage-limits-optimizer/README.md).
+MIT — fork it, ship it in your own marketplace.
+
+### claude-usage-limits (subscription)
 
 An output token costs roughly five times an input token, and most of what a
 coding session spends is output: the model writing source, and the model
